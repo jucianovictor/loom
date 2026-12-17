@@ -146,7 +146,7 @@ public partial class CardController : Node2D
         _bodyCrownArt.Visible = false;
         _badgeShown = false;
         ApplyBadge();
-        _kind.Visible = card.IsCategory;
+        _kind.Visible = false;
         _hasTab = showTab;
         _word.Visible = card.ShowsWord || card.ShowsImage;
         _divider.Visible = false;
@@ -155,8 +155,12 @@ public partial class CardController : Node2D
         ApplyFrame();
         if (card.IsCategory)
         {
-            _word.OffsetTop = 66f;
-            _word.OffsetBottom = 206f;
+            _word.OffsetLeft = 8f;
+            _word.OffsetRight = 182f;
+            _word.OffsetTop = 78f;
+            _word.OffsetBottom = 166f;
+            _word.HorizontalAlignment = HorizontalAlignment.Center;
+            _word.VerticalAlignment = VerticalAlignment.Center;
             FitWord(TitleFontSize);
         }
         else
@@ -214,8 +218,9 @@ public partial class CardController : Node2D
     {
         var show = Data != null && Data.IsCategory && _badgeShown;
         var crownReady = _crownArt.Texture != null;
+        _kind.Visible = false;
+        _header.Visible = false;
         _progress.Visible = show;
-        _header.Visible = show;
         _crownArt.Visible = show && crownReady;
         _crown.Visible = show && !crownReady;
     }
@@ -229,8 +234,9 @@ public partial class CardController : Node2D
         var category = Data != null && Data.IsCategory;
         _faceFrame.SetShaderParameter("fill_color", paper);
         _faceFrame.SetShaderParameter("highlight_color", paper.Lightened(0.3f));
-        _faceFrame.SetShaderParameter("border_color", category ? Gold : palette.Ink.Lerp(paper, 0.78f));
-        _faceFrame.SetShaderParameter("ledge_color", category ? GoldDeep : palette.Ink.Lerp(paper, 0.58f));
+        var categoryBorder = new Color("#5d4d71");
+        _faceFrame.SetShaderParameter("border_color", category ? categoryBorder : palette.Ink.Lerp(paper, 0.78f));
+        _faceFrame.SetShaderParameter("ledge_color", category ? categoryBorder.Darkened(0.18f) : palette.Ink.Lerp(paper, 0.58f));
         _headerStyle.BgColor = palette.Surface.Lerp(Colors.White, 0.6f);
         _headerStyle.BorderColor = palette.Ink.Lerp(palette.Surface, 0.68f);
         _tabFrame.SetShaderParameter("fill_color", palette.Category.Lerp(Colors.White, 0.25f));
@@ -239,8 +245,8 @@ public partial class CardController : Node2D
         _tabLabel.AddThemeColorOverride("font_color", palette.Ink);
         _kind.AddThemeColorOverride("font_color", new Color(palette.Ink, 0.62f));
         if (_crownArt.Material is ShaderMaterial crownTint)
-            crownTint.SetShaderParameter("tint", palette.Crown);
-        _crown.Color = palette.Crown;
+            crownTint.SetShaderParameter("tint", new Color(0.99f, 0.76f, 0.22f));
+        _crown.Color = new Color(0.99f, 0.76f, 0.22f);
         _bodyCrown.Color = Gold;
         var backEdge = palette.Surface.Lerp(Colors.White, 0.55f);
         _backFrame.SetShaderParameter("fill_color", backEdge);
@@ -249,7 +255,7 @@ public partial class CardController : Node2D
         _pictureStyle.BgColor = new Color(palette.Card, 0f);
         ApplyFrame();
         _word.AddThemeColorOverride("font_color", palette.Ink);
-        _progress.AddThemeColorOverride("font_color", palette.Ink);
+        _progress.AddThemeColorOverride("font_color", new Color("#4d375c"));
         _divider.Color = new Color(palette.Ink, _divider.Color.A);
         _shadow.Color = new Color(palette.Ink, _shadow.Color.A);
     }
@@ -515,13 +521,11 @@ public partial class CardController : Node2D
 
     private void LoadCrown()
     {
-        const string path = "res://art/crown_slot.png";
+        const string path = "res://art/crown_badge.png";
         if (!ResourceLoader.Exists(path))
             return;
         var texture = GD.Load<Texture2D>(path);
-        var tint = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/silhouette.gdshader") };
-        tint.SetShaderParameter("tint", new Color(0.48f, 0.36f, 0.68f));
-        _crownArt.Material = tint;
+        _crownArt.Material = null;
         _crownArt.Texture = texture;
         _bodyCrownArt.Texture = texture;
     }
