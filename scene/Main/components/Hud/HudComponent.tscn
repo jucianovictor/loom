@@ -1,0 +1,591 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://controller/HudController.cs" id="1_hud"]
+[ext_resource type="Shader" path="res://shaders/soft_frame.gdshader" id="2_frame"]
+[ext_resource type="FontVariation" path="res://fonts/nunito_black.tres" id="3_black"]
+[ext_resource type="Texture2D" path="res://art/undo_icon.png" id="4_undo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 40.0
+content_margin_top = 26.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(1, 0.98, 0.96, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.24, 0.14, 0.38, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
+content_margin_left = 36.0
+content_margin_top = 14.0
+content_margin_right = 36.0
+content_margin_bottom = 16.0
+bg_color = Color(0.29, 0.24, 0.38, 0.88)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 5
+border_color = Color(0.93, 0.89, 0.98, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+bg_color = Color(0.97, 0.95, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.8, 0.74, 0.9, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+corner_detail = 8
+shadow_color = Color(0.1, 0.05, 0.2, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_pressed"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.74, 0.9, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+corner_detail = 8
+shadow_color = Color(0.1, 0.05, 0.2, 0.2)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_mark"]
+bg_color = Color(0.98, 0.8, 0.42, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9, 0.64, 0.24, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 10
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hint"]
+bg_color = Color(0.93, 0.3, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_right = 27
+corner_radius_bottom_left = 27
+corner_detail = 10
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_badge"]
+bg_color = Color(0.93, 0.3, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_right = 27
+corner_radius_bottom_left = 27
+corner_detail = 10
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_info"]
+content_margin_left = 42.0
+content_margin_top = 16.0
+content_margin_right = 42.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_clear"]
+
+[sub_resource type="ShaderMaterial" id="Material_info"]
+shader = ExtResource("2_frame")
+shader_parameter/rect_size = Vector2(1012, 134)
+shader_parameter/fill_color = Color(0.2, 0.11, 0.32, 1)
+shader_parameter/border_color = Color(0.93, 0.89, 0.98, 1)
+shader_parameter/ledge_color = Color(0.72, 0.64, 0.86, 1)
+shader_parameter/border_width = 3.0
+shader_parameter/ledge_width = 4.0
+shader_parameter/corner_radius = 22.0
+
+[sub_resource type="ShaderMaterial" id="Material_banner"]
+shader = ExtResource("2_frame")
+shader_parameter/rect_size = Vector2(840, 260)
+shader_parameter/fill_color = Color(0.93, 0.89, 0.98, 1)
+shader_parameter/border_color = Color(0.24, 0.14, 0.38, 1)
+shader_parameter/ledge_color = Color(0.16, 0.09, 0.28, 1)
+shader_parameter/border_width = 3.0
+shader_parameter/ledge_width = 4.0
+shader_parameter/corner_radius = 22.0
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="MovesRibbon" type="Control" parent="TopBar"]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 196.0
+offset_right = 315.0
+offset_bottom = 410.0
+mouse_filter = 2
+
+[node name="RibbonEdge" type="Polygon2D" parent="TopBar/MovesRibbon"]
+unique_name_in_owner = true
+color = Color(0.24, 0.14, 0.38, 1)
+polygon = PackedVector2Array(-3, -3, 171, -3, 171, 152, 84, 208, -3, 152)
+
+[node name="Ribbon" type="Polygon2D" parent="TopBar/MovesRibbon"]
+unique_name_in_owner = true
+color = Color(0.84, 0.78, 0.93, 1)
+polygon = PackedVector2Array(0, 0, 168, 0, 168, 150, 84, 202, 0, 150)
+
+[node name="MovesCaption" type="Label" parent="TopBar/MovesRibbon"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 22.0
+offset_right = 162.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.38, 0.9)
+theme_override_font_sizes/font_size = 22
+text = "HUD_MOVES"
+uppercase = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MovesValue" type="Label" parent="TopBar/MovesRibbon"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 50.0
+offset_right = 168.0
+offset_bottom = 146.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.38, 1)
+theme_override_font_sizes/font_size = 58
+text = "52"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 296.0
+offset_top = 16.0
+offset_right = -296.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 44
+text = "level A1"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 296.0
+offset_top = 66.0
+offset_right = -296.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 1, 0.86)
+theme_override_font_sizes/font_size = 24
+text = "Deck title"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="ProgressLabel" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 296.0
+offset_top = 98.0
+offset_right = -296.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 1, 0.75)
+theme_override_font_sizes/font_size = 22
+text = "0/4 groups"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -330.0
+offset_right = -150.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 119
+alignment = 1
+
+[node name="InspectButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_pressed_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_font_sizes/font_size = 62
+theme_override_styles/normal = SubResource("StyleBox_button")
+theme_override_styles/hover = SubResource("StyleBox_button")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "?"
+
+[node name="InspectBadge" type="Panel" parent="Buttons/InspectButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = 38.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hint")
+
+[node name="InspectCount" type="Label" parent="Buttons/InspectButton/InspectBadge"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_black")
+theme_override_font_sizes/font_size = 32
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UndoButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_pressed_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_font_sizes/font_size = 84
+theme_override_styles/normal = SubResource("StyleBox_button")
+theme_override_styles/hover = SubResource("StyleBox_button")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+
+[node name="UndoIcon" type="TextureRect" parent="Buttons/UndoButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_undo")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="UndoBadge" type="Panel" parent="Buttons/UndoButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = 38.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_badge")
+
+[node name="UndoCount" type="Label" parent="Buttons/UndoButton/UndoBadge"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_black")
+theme_override_font_sizes/font_size = 32
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InspectGhost" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_button")
+
+[node name="Mark" type="Label" parent="InspectGhost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_font_sizes/font_size = 62
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BannerFrame" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Material_banner")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.74
+anchor_right = 0.5
+anchor_bottom = 0.74
+offset_left = -420.0
+offset_top = -130.0
+offset_right = 420.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Banner" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.74
+anchor_right = 0.5
+anchor_bottom = 0.74
+offset_left = -420.0
+offset_top = -130.0
+offset_right = 420.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_clear")
+
+[node name="Content" type="VBoxContainer" parent="Banner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BannerCaption" type="Label" parent="Banner/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 0.55)
+theme_override_font_sizes/font_size = 24
+text = "BANNER_GROUP_COMPLETE"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="BannerTitle" type="Label" parent="Banner/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_font_sizes/font_size = 56
+text = "Group title"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BannerHint" type="Label" parent="Banner/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 0.8)
+theme_override_font_sizes/font_size = 30
+text = "Group hint"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MessageFrame" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Material_banner")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -500.0
+offset_right = 440.0
+offset_bottom = -430.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Message" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -500.0
+offset_right = 440.0
+offset_bottom = -430.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_clear")
+
+[node name="MessageLabel" type="Label" parent="Message"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.96, 1)
+theme_override_font_sizes/font_size = 28
+text = "Message"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InfoFrame" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("Material_info")
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -164.0
+offset_right = -34.0
+offset_bottom = -30.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Info" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -164.0
+offset_right = -34.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_info")
+
+[node name="Row" type="HBoxContainer" parent="Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="InfoMark" type="Panel" parent="Info/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_mark")
+
+[node name="InfoMarkLabel" type="Label" parent="Info/Row/InfoMark"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.38, 1)
+theme_override_font_sizes/font_size = 28
+text = "i"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="VBoxContainer" parent="Info/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="InfoWord" type="Label" parent="Info/Row/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "word"
+autowrap_mode = 3
+
+[node name="InfoTranslation" type="Label" parent="Info/Row/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 30
+text = "translation"
+autowrap_mode = 3

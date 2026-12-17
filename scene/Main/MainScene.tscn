@@ -1,0 +1,129 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://controller/MainController.cs" id="1_game"]
+[ext_resource type="Script" path="res://controller/AudioController.cs" id="2_audio"]
+[ext_resource type="Script" path="res://controller/BackgroundController.cs" id="3_background"]
+[ext_resource type="Script" path="res://controller/BoardController.cs" id="4_board"]
+[ext_resource type="PackedScene" path="res://scene/Main/components/Card/CardComponent.tscn" id="5_card"]
+[ext_resource type="PackedScene" path="res://scene/Main/components/DeckSlot/DeckSlotComponent.tscn" id="6_slot"]
+[ext_resource type="PackedScene" path="res://scene/Main/components/Hud/HudComponent.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scene/Main/components/EndScreen/EndScreenComponent.tscn" id="8_end"]
+[ext_resource type="Shader" path="res://shaders/soft_glow.gdshader" id="9_glow"]
+[ext_resource type="Shader" path="res://shaders/lofi_post.gdshader" id="10_post"]
+[ext_resource type="Texture2D" path="res://art/background.jpg" id="13_sky"]
+[ext_resource type="PackedScene" path="res://scene/LanguageSelect/LanguageSelectScene.tscn" id="11_lang"]
+
+[sub_resource type="ShaderMaterial" id="Material_blob"]
+shader = ExtResource("9_glow")
+shader_parameter/rect_size = Vector2(900, 900)
+shader_parameter/shape_size = Vector2(240, 240)
+shader_parameter/corner_radius = 120.0
+shader_parameter/spread = 320.0
+shader_parameter/falloff = 1.6
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_amount = 0.0
+shader_parameter/pulse_speed = 2.0
+
+[sub_resource type="ShaderMaterial" id="Material_post"]
+shader = ExtResource("10_post")
+shader_parameter/vignette_color = Color(0.22, 0.12, 0.38, 1)
+shader_parameter/vignette_intensity = 0.14
+shader_parameter/vignette_radius = 0.75
+shader_parameter/vignette_softness = 0.7
+shader_parameter/grain_amount = 0.0
+shader_parameter/grain_scale = 2.0
+shader_parameter/grain_fps = 12.0
+shader_parameter/wobble_amplitude = 0.0
+shader_parameter/wobble_frequency = 7.0
+shader_parameter/wobble_speed = 0.5
+shader_parameter/focus_radius = 0.6
+shader_parameter/wash_color = Color(0.7, 0.55, 0.9, 1)
+shader_parameter/wash_amount = 0.0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_game")
+
+[node name="AudioController" type="Node" parent="."]
+script = ExtResource("2_audio")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.58, 0.42, 0.74, 1)
+script = ExtResource("3_background")
+
+[node name="Sky" type="TextureRect" parent="BackgroundLayer/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_sky")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 2
+
+[node name="BlobA" type="ColorRect" parent="BackgroundLayer/Background"]
+material = SubResource("Material_blob")
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="BlobB" type="ColorRect" parent="BackgroundLayer/Background"]
+material = SubResource("Material_blob")
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="BlobC" type="ColorRect" parent="BackgroundLayer/Background"]
+material = SubResource("Material_blob")
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="BoardLayer" type="CanvasLayer" parent="."]
+
+[node name="Board" type="Node2D" parent="BoardLayer"]
+script = ExtResource("4_board")
+CardScene = ExtResource("5_card")
+SlotScene = ExtResource("6_slot")
+
+[node name="Slots" type="Node2D" parent="BoardLayer/Board"]
+
+[node name="Cards" type="Node2D" parent="BoardLayer/Board"]
+
+[node name="PostLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PostFx" type="ColorRect" parent="PostLayer"]
+material = SubResource("Material_post")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hud" parent="UiLayer" instance=ExtResource("7_hud")]
+
+[node name="EndScreen" parent="UiLayer" instance=ExtResource("8_end")]
+visible = false
+
+[node name="LanguageSelect" parent="UiLayer" instance=ExtResource("11_lang")]
+visible = false
+

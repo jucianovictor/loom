@@ -1,0 +1,196 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://controller/LanguageSelectController.cs" id="1_lang"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+content_margin_left = 56.0
+content_margin_top = 60.0
+content_margin_right = 56.0
+content_margin_bottom = 56.0
+bg_color = Color(1, 0.98, 0.96, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+shadow_color = Color(0.3, 0.22, 0.42, 0.25)
+shadow_size = 32
+shadow_offset = Vector2(0, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option"]
+bg_color = Color(0.29, 0.24, 0.38, 0.08)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option_pressed"]
+bg_color = Color(0.74, 0.68, 0.91, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option_disabled"]
+bg_color = Color(0.29, 0.24, 0.38, 0.03)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary"]
+bg_color = Color(0.74, 0.68, 0.91, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary_pressed"]
+bg_color = Color(0.65, 0.59, 0.84, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary_disabled"]
+bg_color = Color(0.29, 0.24, 0.38, 0.1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[node name="LanguageSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_lang")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.98, 0.96, 0.35)
+
+[node name="Card" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -470.0
+offset_right = 450.0
+offset_bottom = 470.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Content" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Logo" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_font_sizes/font_size = 96
+text = "loom"
+horizontal_alignment = 1
+
+[node name="SpacerTop" type="Control" parent="Card/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KnownCaption" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "LANG_UNDERSTAND"
+horizontal_alignment = 1
+
+[node name="KnownOptions" type="HBoxContainer" parent="Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SpacerMiddle" type="Control" parent="Card/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LearningCaption" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "LANG_LEARN"
+horizontal_alignment = 1
+
+[node name="LearningOptions" type="HBoxContainer" parent="Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Hint" type="Label" parent="Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.38, 0.55, 1)
+theme_override_font_sizes/font_size = 28
+text = "LANG_DIFFERENT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpacerBottom" type="Control" parent="Card/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.29, 0.24, 0.38, 0.35)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBox_primary")
+theme_override_styles/hover = SubResource("StyleBox_primary")
+theme_override_styles/pressed = SubResource("StyleBox_primary_pressed")
+theme_override_styles/disabled = SubResource("StyleBox_primary_disabled")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "LANG_START"
+
+[node name="OptionTemplate" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 0
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.29, 0.24, 0.38, 0.28)
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBox_option")
+theme_override_styles/hover = SubResource("StyleBox_option")
+theme_override_styles/pressed = SubResource("StyleBox_option_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBox_option_pressed")
+theme_override_styles/disabled = SubResource("StyleBox_option_disabled")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+toggle_mode = true
+text = "Language"

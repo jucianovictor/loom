@@ -1,0 +1,127 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://controller/DeckSlotController.cs" id="1_slot"]
+[ext_resource type="Shader" path="res://shaders/soft_glow.gdshader" id="2_glow"]
+[ext_resource type="Shader" path="res://shaders/dashed_frame.gdshader" id="3_dash"]
+[ext_resource type="Texture2D" path="res://art/crown_slot.png" id="4_crown"]
+[ext_resource type="Shader" path="res://shaders/silhouette.gdshader" id="5_sil"]
+
+[sub_resource type="ShaderMaterial" id="Material_glow"]
+shader = ExtResource("2_glow")
+shader_parameter/rect_size = Vector2(262, 316)
+shader_parameter/shape_size = Vector2(190, 244)
+shader_parameter/corner_radius = 32.0
+shader_parameter/spread = 14.0
+shader_parameter/falloff = 2.2
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_amount = 0.35
+shader_parameter/pulse_speed = 5.0
+
+[sub_resource type="ShaderMaterial" id="Material_dash"]
+shader = ExtResource("3_dash")
+shader_parameter/rect_size = Vector2(190, 244)
+shader_parameter/line_color = Color(1, 1, 1, 0.55)
+shader_parameter/fill_color = Color(1, 1, 1, 0.07)
+shader_parameter/corner_radius = 32.0
+shader_parameter/line_width = 3.0
+shader_parameter/dash_length = 14.0
+shader_parameter/gap_length = 10.0
+
+[sub_resource type="ShaderMaterial" id="Material_crown"]
+shader = ExtResource("5_sil")
+shader_parameter/tint = Color(1, 1, 1, 0.3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_outline"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_badge"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.99, 0.97, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.8, 0.74, 0.9, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+shadow_color = Color(0.1, 0.05, 0.2, 0.3)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+anti_aliasing_size = 0.8
+
+[node name="DeckSlot" type="Node2D"]
+script = ExtResource("1_slot")
+
+[node name="Glow" type="ColorRect" parent="."]
+material = SubResource("Material_glow")
+offset_left = -131.0
+offset_top = -158.0
+offset_right = 131.0
+offset_bottom = 158.0
+mouse_filter = 2
+color = Color(1, 0.95, 0.72, 0.95)
+
+[node name="Outline" type="Panel" parent="."]
+offset_left = -95.0
+offset_top = -122.0
+offset_right = 95.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_outline")
+
+[node name="Dash" type="ColorRect" parent="Outline"]
+material = SubResource("Material_dash")
+layout_mode = 0
+offset_right = 190.0
+offset_bottom = 244.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Crown" type="TextureRect" parent="Outline"]
+visible = false
+material = SubResource("Material_crown")
+layout_mode = 0
+offset_left = 45.0
+offset_top = 74.0
+offset_right = 145.0
+offset_bottom = 170.0
+mouse_filter = 2
+texture = ExtResource("4_crown")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="Hint" type="Label" parent="Outline"]
+layout_mode = 0
+offset_right = 190.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 0.38)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountBadge" type="PanelContainer" parent="."]
+visible = false
+z_as_relative = false
+z_index = 50
+offset_left = 56.0
+offset_top = -134.0
+offset_right = 108.0
+offset_bottom = -92.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_badge")
+
+[node name="Count" type="Label" parent="CountBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.26, 0.16, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1

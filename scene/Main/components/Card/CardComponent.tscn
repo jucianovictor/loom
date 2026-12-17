@@ -1,0 +1,323 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://controller/CardController.cs" id="1_card"]
+[ext_resource type="Shader" path="res://shaders/soft_glow.gdshader" id="2_glow"]
+[ext_resource type="Texture2D" path="res://art/card_back.jpg" id="3_back"]
+[ext_resource type="Shader" path="res://shaders/soft_frame.gdshader" id="4_frame"]
+[ext_resource type="Shader" path="res://shaders/round_art.gdshader" id="5_round"]
+[ext_resource type="FontVariation" path="res://fonts/nunito_black.tres" id="6_black"]
+
+[sub_resource type="ShaderMaterial" id="Material_shadow"]
+shader = ExtResource("2_glow")
+shader_parameter/rect_size = Vector2(262, 316)
+shader_parameter/shape_size = Vector2(176, 230)
+shader_parameter/corner_radius = 32.0
+shader_parameter/spread = 14.0
+shader_parameter/falloff = 2.0
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_amount = 0.0
+shader_parameter/pulse_speed = 2.0
+
+[sub_resource type="ShaderMaterial" id="Material_glow"]
+shader = ExtResource("2_glow")
+shader_parameter/rect_size = Vector2(262, 316)
+shader_parameter/shape_size = Vector2(190, 244)
+shader_parameter/corner_radius = 32.0
+shader_parameter/spread = 14.0
+shader_parameter/falloff = 2.2
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_amount = 0.35
+shader_parameter/pulse_speed = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_face"]
+
+[sub_resource type="ShaderMaterial" id="Material_face"]
+shader = ExtResource("4_frame")
+shader_parameter/rect_size = Vector2(190, 244)
+shader_parameter/fill_color = Color(0.99, 0.97, 1, 1)
+shader_parameter/border_color = Color(0.82, 0.77, 0.9, 1)
+shader_parameter/ledge_color = Color(0.7, 0.63, 0.82, 1)
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/border_width = 3.0
+shader_parameter/ledge_width = 4.0
+shader_parameter/corner_radius = 32.0
+
+[sub_resource type="ShaderMaterial" id="Material_back"]
+shader = ExtResource("4_frame")
+shader_parameter/rect_size = Vector2(190, 244)
+shader_parameter/fill_color = Color(0.2, 0.14, 0.38, 1)
+shader_parameter/border_color = Color(0.88, 0.84, 0.95, 1)
+shader_parameter/ledge_color = Color(0.7, 0.63, 0.82, 1)
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/border_width = 12.0
+shader_parameter/ledge_width = 4.0
+shader_parameter/corner_radius = 32.0
+
+[sub_resource type="ShaderMaterial" id="Material_tab"]
+shader = ExtResource("4_frame")
+shader_parameter/rect_size = Vector2(124, 34)
+shader_parameter/fill_color = Color(0.8, 0.72, 0.91, 1)
+shader_parameter/border_color = Color(0.82, 0.77, 0.9, 1)
+shader_parameter/ledge_color = Color(0.82, 0.77, 0.9, 1)
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/border_width = 2.0
+shader_parameter/ledge_width = 0.0
+shader_parameter/corner_radius = 12.0
+
+[sub_resource type="ShaderMaterial" id="Material_backart"]
+shader = ExtResource("5_round")
+shader_parameter/rect_size = Vector2(168, 218)
+shader_parameter/corner_radius = 21.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_header"]
+bg_color = Color(0.99, 0.97, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.8, 0.74, 0.9, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+anti_aliasing_size = 0.8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_tab"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_picture"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_back"]
+
+[node name="Card" type="Node2D"]
+script = ExtResource("1_card")
+
+[node name="Shadow" type="ColorRect" parent="."]
+material = SubResource("Material_shadow")
+offset_left = -131.0
+offset_top = -146.0
+offset_right = 131.0
+offset_bottom = 170.0
+pivot_offset = Vector2(131, 158)
+mouse_filter = 2
+color = Color(0.2, 0.12, 0.34, 0.3)
+
+[node name="Glow" type="ColorRect" parent="."]
+material = SubResource("Material_glow")
+offset_left = -131.0
+offset_top = -158.0
+offset_right = 131.0
+offset_bottom = 158.0
+mouse_filter = 2
+color = Color(1, 0.95, 0.72, 0.95)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Tab" type="Panel" parent="Visual"]
+visible = false
+offset_left = -62.0
+offset_top = -146.0
+offset_right = 62.0
+offset_bottom = -112.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_tab")
+
+[node name="Pixel" type="ColorRect" parent="Visual/Tab"]
+material = SubResource("Material_tab")
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 34.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TabLabel" type="Label" parent="Visual/Tab"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 116.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.3, 0.2, 0.46, 1)
+theme_override_font_sizes/font_size = 17
+text = "set"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Face" type="Panel" parent="Visual"]
+offset_left = -95.0
+offset_top = -122.0
+offset_right = 95.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_face")
+
+[node name="Pixel" type="ColorRect" parent="Visual/Face"]
+material = SubResource("Material_face")
+layout_mode = 0
+offset_right = 190.0
+offset_bottom = 244.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Kind" type="Label" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 22.0
+offset_right = 184.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 0.3, 0.55, 0.85)
+theme_override_fonts/font = ExtResource("6_black")
+theme_override_font_sizes/font_size = 24
+text = "CATEGORIA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Header" type="Panel" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = -20.0
+offset_right = 148.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_header")
+
+[node name="Word" type="Label" parent="Visual/Face"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 178.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.26, 0.16, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 32
+text = "word"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Divider" type="ColorRect" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 66.0
+offset_right = 172.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.29, 0.24, 0.38, 0.1)
+
+[node name="CrownArt" type="TextureRect" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 77.0
+offset_top = -52.0
+offset_right = 113.0
+offset_bottom = -20.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="Crown" type="Polygon2D" parent="Visual/Face"]
+visible = false
+position = Vector2(86, -34)
+color = Color(0.98, 0.78, 0.3, 1)
+polygon = PackedVector2Array(0, 22, 0, 10, 6, 5, 11, 14, 17, 0, 23, 14, 28, 5, 34, 10, 34, 22)
+
+[node name="BodyCrownArt" type="TextureRect" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 34.0
+offset_right = 152.0
+offset_bottom = 148.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="BodyCrown" type="Polygon2D" parent="Visual/Face"]
+visible = false
+position = Vector2(56, 58)
+scale = Vector2(1.9, 1.9)
+color = Color(0.98, 0.78, 0.3, 1)
+polygon = PackedVector2Array(0, 28, 0, 14, 8, 6, 15, 18, 23, 0, 31, 18, 38, 6, 46, 14, 46, 28)
+
+[node name="Progress" type="Label" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = -20.0
+offset_right = 148.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 0.3, 0.55, 1)
+theme_override_fonts/font = ExtResource("6_black")
+theme_override_font_sizes/font_size = 30
+text = "0/5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Picture" type="Panel" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 80.0
+offset_right = 174.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_picture")
+
+[node name="Art" type="TextureRect" parent="Visual/Face/Picture"]
+visible = false
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 148.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="Sun" type="Polygon2D" parent="Visual/Face/Picture"]
+position = Vector2(118, 34)
+color = Color(1, 0.98, 0.96, 0.95)
+polygon = PackedVector2Array(0, -14, 12, 0, 0, 14, -12, 0)
+
+[node name="Hill" type="Polygon2D" parent="Visual/Face/Picture"]
+color = Color(1, 0.98, 0.96, 0.72)
+polygon = PackedVector2Array(10, 116, 48, 62, 84, 96, 120, 48, 150, 116)
+
+[node name="Back" type="Panel" parent="Visual"]
+offset_left = -95.0
+offset_top = -122.0
+offset_right = 95.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_back")
+
+[node name="Pixel" type="ColorRect" parent="Visual/Back"]
+material = SubResource("Material_back")
+layout_mode = 0
+offset_right = 190.0
+offset_bottom = 244.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Art" type="TextureRect" parent="Visual/Back"]
+material = SubResource("Material_backart")
+layout_mode = 0
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 179.0
+offset_bottom = 229.0
+texture_filter = 2
+mouse_filter = 2
+texture = ExtResource("3_back")
+expand_mode = 1
+stretch_mode = 6
