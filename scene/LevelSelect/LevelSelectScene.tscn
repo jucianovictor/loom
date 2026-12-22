@@ -1,0 +1,160 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://controller/LevelSelectController.cs" id="1_levels"]
+[ext_resource type="FontFile" path="res://fonts/nunito_bold.tres" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+content_margin_left = 40.0
+content_margin_top = 36.0
+content_margin_right = 40.0
+content_margin_bottom = 36.0
+bg_color = Color(1, 0.98, 0.96, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+shadow_color = Color(0.3, 0.22, 0.42, 0.25)
+shadow_size = 32
+shadow_offset = Vector2(0, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+bg_color = Color(0.29, 0.24, 0.38, 0.08)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option_pressed"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+bg_color = Color(0.74, 0.68, 0.91, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_option_disabled"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+bg_color = Color(0.29, 0.24, 0.38, 0.03)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary"]
+bg_color = Color(0.74, 0.68, 0.91, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary_pressed"]
+bg_color = Color(0.65, 0.59, 0.84, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_levels")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.98, 0.96, 0.35)
+
+[node name="Card" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -860.0
+offset_right = 480.0
+offset_bottom = 860.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Content" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 64
+text = "MENU_LEVELS"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Card/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBox_primary")
+theme_override_styles/hover = SubResource("StyleBox_primary")
+theme_override_styles/pressed = SubResource("StyleBox_primary_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "MENU_BACK"
+
+[node name="RowTemplate" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 0
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.24, 0.38, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBox_option")
+theme_override_styles/hover = SubResource("StyleBox_option")
+theme_override_styles/pressed = SubResource("StyleBox_option_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBox_option_pressed")
+theme_override_styles/disabled = SubResource("StyleBox_option_disabled")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+toggle_mode = true
+alignment = 0
+text = "01    Level"

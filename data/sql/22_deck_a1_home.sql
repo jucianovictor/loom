@@ -2,7 +2,7 @@
 -- palavra + imagem, Móveis é só palavra, Bichos é imagem com a palavra
 -- em cima e o desenho embaixo. A carta do conjunto continua com o nome.
 -- O desenho ainda é um placeholder. Serve para aprender
--- qualquer idioma e é o único baralho ilustrado do catálogo (faixa de 20–30%).
+-- qualquer idioma. Junto com os outros baralhos ilustrados, fica na faixa de 20–30%.
 
 INSERT INTO decks (id, level, max_moves, learning_language, sort_order) VALUES
 	('a1_home', 'A1', 28, NULL, 30);

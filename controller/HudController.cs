@@ -7,6 +7,7 @@ public partial class HudController : Control
 {
     public event Action? UndoPressed;
     public event Action? InspectPressed;
+    public event Action? LevelsPressed;
     public event Action<Vector2>? InspectDropped;
 
     [Export] public float InfoDuration { get; set; } = 4.5f;
@@ -48,6 +49,7 @@ public partial class HudController : Control
     private bool _inspectDragging;
     private Vector2 _inspectOrigin;
     private Button _undoButton = null!;
+    private Button _levelsButton = null!;
     private Panel _undoBadge = null!;
     private Label _undoCount = null!;
     private int _undosLeft;
@@ -102,6 +104,7 @@ public partial class HudController : Control
             if (_undosLeft > 0)
                 UndoPressed?.Invoke();
         };
+        BuildLevelsButton();
         _inspectButton.ButtonDown += OnInspectDown;
         SetProcess(false);
         foreach (CanvasItem panel in new CanvasItem[] { _banner, _message })
@@ -110,6 +113,38 @@ public partial class HudController : Control
             panel.Modulate = new Color(panel.Modulate, 0f);
         }
     }
+
+    private void BuildLevelsButton()
+    {
+        _levelsButton = new Button
+        {
+            Text = "HUD_LEVELS",
+            FocusMode = FocusModeEnum.None,
+        };
+        _levelsButton.SetAnchorsPreset(LayoutPreset.TopRight);
+        _levelsButton.OffsetLeft = -250f;
+        _levelsButton.OffsetTop = 28f;
+        _levelsButton.OffsetRight = -28f;
+        _levelsButton.OffsetBottom = 100f;
+        _levelsButton.AddThemeFontOverride("font", _undoButton.GetThemeFont("font"));
+        _levelsButton.AddThemeFontSizeOverride("font_size", 28);
+        foreach (var name in new StringName[] { "normal", "hover", "pressed", "disabled" })
+        {
+            var style = new StyleBoxFlat
+            {
+                BgColor = new Color(1f, 1f, 1f, 0.9f),
+                ContentMarginLeft = 18,
+                ContentMarginRight = 18,
+            };
+            style.SetCornerRadiusAll(28);
+            _levelsButton.AddThemeStyleboxOverride(name, style);
+        }
+        _levelsButton.Pressed += () => LevelsPressed?.Invoke();
+        _levelsButton.Visible = false;
+        AddChild(_levelsButton);
+    }
+
+    public void SetLevelsAvailable(bool on) => _levelsButton.Visible = on;
 
     public void ApplyPalette(Palette palette)
     {
@@ -136,6 +171,7 @@ public partial class HudController : Control
         PaletteStyle.Box(_infoMark, "panel", gold);
         ((StyleBoxFlat)_infoMark.GetThemeStylebox("panel")).BorderColor = goldDeep;
         PaletteStyle.Text(_infoMarkLabel, night);
+        PaletteStyle.QuietButton(_levelsButton, palette.Surface.Lerp(Colors.White, 0.72f), palette.Ink);
         foreach (var button in new[] { _inspectButton, _undoButton })
         {
             PaletteStyle.QuietButton(button, palette.Surface.Lerp(Colors.White, 0.6f), palette.Ink);

@@ -21,6 +21,9 @@ INSERT INTO ui_texts (text_key, language_code, value) VALUES
 	('HUD_HELP', 'en', 'Finish a category on a base and that pile disappears. Then you can start a new category there.'), ('HUD_HELP', 'pt_br', 'Ao concluir uma categoria em uma base, essa pilha desaparece. Em seguida, você pode começar uma nova categoria nessa base.'), ('HUD_HELP', 'es', 'Al completar una categoría en una base, esa pila desaparece. Después puedes empezar una categoría nueva ahí.'),
 	('HUD_COMBO', 'en', 'combo x%d'), ('HUD_COMBO', 'pt_br', 'combo x%d'), ('HUD_COMBO', 'es', 'combo x%d'),
 	('HUD_RESTART', 'en', 'restart'), ('HUD_RESTART', 'pt_br', 'reiniciar'), ('HUD_RESTART', 'es', 'reiniciar'),
+	('HUD_LEVELS', 'en', 'levels'), ('HUD_LEVELS', 'pt_br', 'níveis'), ('HUD_LEVELS', 'es', 'niveles'),
+	('MENU_LEVELS', 'en', 'levels'), ('MENU_LEVELS', 'pt_br', 'níveis'), ('MENU_LEVELS', 'es', 'niveles'),
+	('MENU_BACK', 'en', 'back'), ('MENU_BACK', 'pt_br', 'voltar'), ('MENU_BACK', 'es', 'volver'),
 	('BANNER_GROUP_COMPLETE', 'en', 'group complete'), ('BANNER_GROUP_COMPLETE', 'pt_br', 'grupo completo'), ('BANNER_GROUP_COMPLETE', 'es', 'grupo completo'),
 	('LABEL_CATEGORY', 'en', 'category'), ('LABEL_CATEGORY', 'pt_br', 'categoria'), ('LABEL_CATEGORY', 'es', 'categoría'),
 	('LABEL_AGAIN', 'en', 'again'), ('LABEL_AGAIN', 'pt_br', 'de novo'), ('LABEL_AGAIN', 'es', 'otra vez');

@@ -12,6 +12,7 @@
 [ext_resource type="Shader" path="res://shaders/lofi_post.gdshader" id="10_post"]
 [ext_resource type="Texture2D" path="res://art/background.jpg" id="13_sky"]
 [ext_resource type="PackedScene" path="res://scene/LanguageSelect/LanguageSelectScene.tscn" id="11_lang"]
+[ext_resource type="PackedScene" path="res://scene/LevelSelect/LevelSelectScene.tscn" id="12_levels"]
 
 [sub_resource type="ShaderMaterial" id="Material_blob"]
 shader = ExtResource("9_glow")
@@ -125,5 +126,8 @@ layer = 10
 visible = false
 
 [node name="LanguageSelect" parent="UiLayer" instance=ExtResource("11_lang")]
+visible = false
+
+[node name="LevelSelect" parent="UiLayer" instance=ExtResource("12_levels")]
 visible = false
 

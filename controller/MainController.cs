@@ -7,7 +7,7 @@ namespace Loom;
 
 public partial class MainController : Node
 {
-    private enum Phase { ChoosingLanguage, Playing, Won, OutOfMoves }
+    private enum Phase { ChoosingLanguage, ChoosingLevel, Playing, Won, OutOfMoves }
 
     [Export] public int StartDeckIndex { get; set; }
     [Export] public int ExtraMoves { get; set; } = 5;
@@ -31,6 +31,8 @@ public partial class MainController : Node
     private HudController _hud = null!;
     private EndScreenController _endScreen = null!;
     private LanguageSelectController _languageSelect = null!;
+    private LevelSelectController _levelSelect = null!;
+    private Phase _resumePhase = Phase.ChoosingLanguage;
     private AudioController _audio = null!;
     private BackgroundController _background = null!;
     private ColorRect _postFx = null!;
@@ -41,6 +43,7 @@ public partial class MainController : Node
         _hud = GetNode<HudController>("UiLayer/Hud");
         _endScreen = GetNode<EndScreenController>("UiLayer/EndScreen");
         _languageSelect = GetNode<LanguageSelectController>("UiLayer/LanguageSelect");
+        _levelSelect = GetNode<LevelSelectController>("UiLayer/LevelSelect");
         _audio = GetNode<AudioController>("AudioController");
         _background = GetNode<BackgroundController>("BackgroundLayer/Background");
         _postFx = GetNode<ColorRect>("PostLayer/PostFx");
@@ -64,6 +67,9 @@ public partial class MainController : Node
         _endScreen.ExtraMovesRequested += OnExtraMovesRequested;
         _languageSelect.KnownLanguageChanged += InterfaceLocale.Set;
         _languageSelect.LanguagesConfirmed += OnLanguagesConfirmed;
+        _levelSelect.DeckChosen += OnDeckChosen;
+        _levelSelect.Closed += OnLevelMenuClosed;
+        _hud.LevelsPressed += () => OpenLevelMenu(true);
 
         ChooseLanguages();
     }
@@ -76,6 +82,7 @@ public partial class MainController : Node
         _hud.ApplyPalette(_palette);
         _endScreen.ApplyPalette(_palette);
         _languageSelect.ApplyPalette(_palette);
+        _levelSelect.ApplyPalette(_palette);
     }
 
     private void OnUndoPressed()
@@ -139,8 +146,57 @@ public partial class MainController : Node
         _deckIds = deckIds;
         InterfaceLocale.Set(known);
         _languageSelect.Dismiss();
+        _phase = Phase.ChoosingLevel;
+        OpenLevelMenu(false);
+    }
+
+    private void ShowPlay()
+    {
         _hud.Visible = true;
-        StartDeck(StartDeckIndex);
+        _hud.SetLevelsAvailable(true);
+        _board.Visible = true;
+    }
+
+    private void OpenLevelMenu(bool canClose)
+    {
+        if (_app == null || _phase == Phase.ChoosingLanguage)
+            return;
+        if (_phase != Phase.ChoosingLevel)
+            _resumePhase = _phase;
+        var entries = new List<LevelSelectController.Entry>();
+        for (var i = 0; i < _deckIds.Count; i++)
+        {
+            var loaded = _app.LoadDeck.Execute(_deckIds[i]);
+            if (loaded.Deck == null)
+            {
+                foreach (var problem in loaded.Problems)
+                    GD.PushError($"LoadDeck [{_deckIds[i]}]: {problem}");
+                continue;
+            }
+            entries.Add(new LevelSelectController.Entry(i, loaded.Deck.Level, loaded.Deck.Title.In(_preference.Learning)));
+        }
+        _phase = Phase.ChoosingLevel;
+        _hud.Visible = false;
+        _board.Visible = false;
+        _endScreen.Visible = false;
+        _levelSelect.Present(entries, canClose && _deck != null, _deck == null ? -1 : _deckIndex);
+    }
+
+    private void OnDeckChosen(int index)
+    {
+        ShowPlay();
+        _levelSelect.Dismiss();
+        StartDeck(index);
+    }
+
+    private void OnLevelMenuClosed()
+    {
+        if (_deck == null)
+            return;
+        _phase = _resumePhase;
+        ShowPlay();
+        _endScreen.Visible = _phase is Phase.Won or Phase.OutOfMoves;
+        _levelSelect.Dismiss();
     }
 
     public void StartDeck(int index)
