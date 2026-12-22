@@ -55,7 +55,7 @@ shader_parameter/corner_radius = 32.0
 
 [sub_resource type="ShaderMaterial" id="Material_tab"]
 shader = ExtResource("4_frame")
-shader_parameter/rect_size = Vector2(124, 34)
+shader_parameter/rect_size = Vector2(148, 34)
 shader_parameter/fill_color = Color(0.8, 0.72, 0.91, 1)
 shader_parameter/border_color = Color(0.82, 0.77, 0.9, 1)
 shader_parameter/ledge_color = Color(0.82, 0.77, 0.9, 1)
@@ -116,17 +116,17 @@ color = Color(1, 0.95, 0.72, 0.95)
 
 [node name="Tab" type="Panel" parent="Visual"]
 visible = false
-offset_left = -62.0
-offset_top = -146.0
-offset_right = 62.0
-offset_bottom = -112.0
+offset_left = -74.0
+offset_top = -150.0
+offset_right = 74.0
+offset_bottom = -116.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_tab")
 
 [node name="Pixel" type="ColorRect" parent="Visual/Tab"]
 material = SubResource("Material_tab")
 layout_mode = 0
-offset_right = 124.0
+offset_right = 148.0
 offset_bottom = 34.0
 mouse_filter = 2
 color = Color(1, 1, 1, 1)
@@ -135,11 +135,11 @@ color = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_top = 1.0
-offset_right = 116.0
-offset_bottom = 25.0
+offset_right = 140.0
+offset_bottom = 29.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3, 0.2, 0.46, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 text = "set"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -202,6 +202,22 @@ vertical_alignment = 1
 autowrap_mode = 3
 max_lines_visible = 2
 
+[node name="SideWord" type="Label" parent="Visual/Face"]
+visible = false
+layout_mode = 0
+offset_left = 184.0
+offset_top = 16.0
+offset_right = 396.0
+offset_bottom = 64.0
+rotation = 1.5707964
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.26, 0.16, 0.4, 1)
+theme_override_font_sizes/font_size = 26
+text = "word"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
 [node name="Divider" type="ColorRect" parent="Visual/Face"]
 visible = false
 layout_mode = 0
@@ -215,10 +231,10 @@ color = Color(0.29, 0.24, 0.38, 0.1)
 [node name="CrownArt" type="TextureRect" parent="Visual/Face"]
 visible = false
 layout_mode = 0
-offset_left = 54.0
-offset_top = -49.0
-offset_right = 136.0
-offset_bottom = 14.0
+offset_left = 34.0
+offset_top = 26.0
+offset_right = 92.0
+offset_bottom = 72.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -226,7 +242,7 @@ texture_filter = 4
 
 [node name="Crown" type="Polygon2D" parent="Visual/Face"]
 visible = false
-position = Vector2(86, -34)
+position = Vector2(46, 40)
 color = Color(0.98, 0.78, 0.3, 1)
 polygon = PackedVector2Array(0, 22, 0, 10, 6, 5, 11, 14, 17, 0, 23, 14, 28, 5, 34, 10, 34, 22)
 
@@ -252,15 +268,15 @@ polygon = PackedVector2Array(0, 28, 0, 14, 8, 6, 15, 18, 23, 0, 31, 18, 38, 6, 4
 [node name="Progress" type="Label" parent="Visual/Face"]
 visible = false
 layout_mode = 0
-offset_left = 62.0
-offset_top = -20.0
-offset_right = 128.0
-offset_bottom = 8.0
+offset_left = 96.0
+offset_top = 26.0
+offset_right = 168.0
+offset_bottom = 72.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.301961, 0.215686, 0.360784, 1)
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("6_black")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 text = "0/5"
 horizontal_alignment = 1
 vertical_alignment = 1

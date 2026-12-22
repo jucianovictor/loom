@@ -40,7 +40,6 @@ public partial class BoardController : Node2D
 	[Export] public float ColumnsY { get; set; } = 926f;
 	[Export] public float FaceDownStep { get; set; } = 46f;
 	[Export] public float FaceUpStep { get; set; } = 70f;
-	[Export] public float FoundationStep { get; set; } = 3f;
 	[Export(PropertyHint.Range, "0.05,0.9")] public float MinDropOverlap { get; set; } = 0.2f;
 	[Export] public float DealInterval { get; set; } = 0.05f;
 	[Export] public float CompletionDelay { get; set; } = 0.3f;
@@ -445,7 +444,7 @@ public partial class BoardController : Node2D
 			case Pile.Kind.Stock:
 				return rest - new Vector2(0f, StockStep * Math.Min(cardIndex, StockVisibleDepth));
 			case Pile.Kind.Foundation:
-				return rest + new Vector2(FoundationStep, FoundationStep) * cardIndex;
+				return rest;
 			case Pile.Kind.Column:
 				var faceDown = Math.Min(cardIndex, pile.FaceDownCount);
 				var faceUp = cardIndex - faceDown;
@@ -462,12 +461,14 @@ public partial class BoardController : Node2D
 	{
 		var last = pile.Cards.Count - 1;
 		var onFoundation = pile.Type == Pile.Kind.Foundation;
+		var onWaste = pile.Type == Pile.Kind.Waste;
 		for (var i = 0; i < pile.Cards.Count; i++)
 		{
 			var node = NodeOf(pile.Cards[i]);
-			var stackZ = onFoundation ? pile.Cards.Count - i : i;
-			node.SetShadowEnabled(i == (onFoundation ? 0 : last));
+			var stackZ = i;
+			node.SetShadowEnabled(i == last);
 			node.SetBadgeVisible(onFoundation);
+			node.SetWasteBack(onWaste && i < last);
 			var target = RestPosition(pile, i);
 			if (node.IsRestingAt(target, stackZ))
 				continue;
@@ -486,7 +487,9 @@ public partial class BoardController : Node2D
 			if (pile.IsEmpty || !pile.Cards[0].IsCategory)
 				continue;
 			var total = _model.CategoryOf(pile.Cards[0]).Cards.Count;
-			NodeOf(pile.Cards[0]).SetProgress(pile.Cards.Count - 1, total);
+			var progress = pile.Cards.Count - 1;
+			foreach (var card in pile.Cards)
+				NodeOf(card).SetProgress(progress, total);
 		}
 	}
 

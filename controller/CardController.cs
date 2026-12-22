@@ -14,7 +14,6 @@ public partial class CardController : Node2D
     private const int WordFontSize = 36;
     private const int WordFontSizeMin = 16;
     private const float WordMaxWidth = 164f;
-    private const int TitleFontSize = 42;
     private const int CategoryBorder = 5;
     private const int FaceBorder = 3;
     private const int BackBorder = 12;
@@ -81,6 +80,7 @@ public partial class CardController : Node2D
     private Panel _face = null!;
     private Panel _back = null!;
     private Label _word = null!;
+    private Label _sideWord = null!;
     private ColorRect _divider = null!;
     private Polygon2D _crown = null!;
     private Label _progress = null!;
@@ -89,6 +89,8 @@ public partial class CardController : Node2D
     private Label _kind = null!;
     private bool _hasTab;
     private bool _badgeShown;
+    private bool _showPicture;
+    private bool _wasteBack;
     private Panel _tab = null!;
     private Label _tabLabel = null!;
     private Polygon2D _bodyCrown = null!;
@@ -106,6 +108,7 @@ public partial class CardController : Node2D
         _face = GetNode<Panel>("Visual/Face");
         _back = GetNode<Panel>("Visual/Back");
         _word = GetNode<Label>("Visual/Face/Word");
+        _sideWord = GetNode<Label>("Visual/Face/SideWord");
         _divider = GetNode<ColorRect>("Visual/Face/Divider");
         _crown = GetNode<Polygon2D>("Visual/Face/Crown");
         _progress = GetNode<Label>("Visual/Face/Progress");
@@ -139,43 +142,35 @@ public partial class CardController : Node2D
         _restRotation = 0f;
         Rotation = 0f;
         _word.Text = text;
+        _sideWord.Text = text;
         _tabLabel.Text = categoryTitle;
-        var showTab = card.IsWord && card.ShowsImage;
-        var showPicture = card.IsWord && card.ShowsImage;
+        _showPicture = card.IsWord && card.ShowsImage;
         _bodyCrown.Visible = false;
         _bodyCrownArt.Visible = false;
         _badgeShown = false;
-        ApplyBadge();
+        _wasteBack = false;
         _kind.Visible = false;
-        _hasTab = showTab;
-        _word.Visible = card.ShowsWord || card.ShowsImage;
+        _hasTab = false;
+        _word.Visible = card.IsCategory || card.ShowsWord || card.ShowsImage;
+        _sideWord.Visible = false;
         _divider.Visible = false;
-        _picture.Visible = showPicture;
+        _picture.Visible = _showPicture;
         ShowArt(card.Id);
         ApplyFrame();
-        if (card.IsCategory)
-        {
-            _word.OffsetLeft = 8f;
-            _word.OffsetRight = 182f;
-            _word.OffsetTop = 78f;
-            _word.OffsetBottom = 166f;
-            _word.HorizontalAlignment = HorizontalAlignment.Center;
-            _word.VerticalAlignment = VerticalAlignment.Center;
-            FitWord(TitleFontSize);
-        }
-        else
-        {
-            _word.OffsetTop = showPicture ? 16f : 12f;
-            _word.OffsetBottom = showPicture ? 72f : 232f;
-            FitWord(WordFontSize);
-        }
-        if (showPicture)
-            _picture.OffsetTop = 78f;
+        ApplyBadge();
         ApplyFace();
     }
 
-    public bool ContainsPoint(Vector2 point) =>
-        new Rect2(Position - Size * 0.5f, Size).HasPoint(point);
+    public bool ContainsPoint(Vector2 point)
+    {
+        if (new Rect2(Position - Size * 0.5f, Size).HasPoint(point))
+            return true;
+        if (!_tab.Visible)
+            return false;
+        var tabOrigin = Position + new Vector2(_tab.OffsetLeft, _tab.OffsetTop);
+        var tabSize = new Vector2(_tab.OffsetRight - _tab.OffsetLeft, _tab.OffsetBottom - _tab.OffsetTop);
+        return new Rect2(tabOrigin, tabSize).HasPoint(point);
+    }
 
     public bool IsRestingAt(Vector2 target, int z)
     {
@@ -205,6 +200,15 @@ public partial class CardController : Node2D
             .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
     }
 
+    /// <summary>Mostra o texto na vertical na borda direita quando a carta está atrás no monte de descarte.</summary>
+    public void SetWasteBack(bool value)
+    {
+        if (_wasteBack == value)
+            return;
+        _wasteBack = value;
+        ApplyCardLayout();
+    }
+
     /// <summary>O contador (0/x) e a coroinha só aparecem quando a categoria está numa base.</summary>
     public void SetBadgeVisible(bool value)
     {
@@ -212,17 +216,33 @@ public partial class CardController : Node2D
             return;
         _badgeShown = value;
         ApplyBadge();
+        ApplyFace();
     }
 
     private void ApplyBadge()
     {
-        var show = Data != null && Data.IsCategory && _badgeShown;
+        var show = Data != null && _badgeShown;
+        var showCrown = show && Data!.IsCategory;
         var crownReady = _crownArt.Texture != null;
         _kind.Visible = false;
         _header.Visible = false;
         _progress.Visible = show;
-        _crownArt.Visible = show && crownReady;
-        _crown.Visible = show && !crownReady;
+        _crownArt.Visible = showCrown && crownReady;
+        _crown.Visible = showCrown && !crownReady;
+        ApplyCardLayout();
+        if (!show)
+            return;
+        _crownArt.OffsetLeft = 20f;
+        _crownArt.OffsetTop = 18f;
+        _crownArt.OffsetRight = 62f;
+        _crownArt.OffsetBottom = 50f;
+        _crown.Position = new Vector2(24f, 24f);
+        _progress.OffsetLeft = 92f;
+        _progress.OffsetTop = 16f;
+        _progress.OffsetRight = 170f;
+        _progress.OffsetBottom = 52f;
+        _progress.HorizontalAlignment = HorizontalAlignment.Right;
+        _progress.AddThemeFontSizeOverride("font_size", 24);
     }
 
     public void SetProgress(int current, int total) => _progress.Text = $"{current}/{total}";
@@ -239,10 +259,12 @@ public partial class CardController : Node2D
         _faceFrame.SetShaderParameter("ledge_color", category ? categoryBorder.Darkened(0.18f) : palette.Ink.Lerp(paper, 0.58f));
         _headerStyle.BgColor = palette.Surface.Lerp(Colors.White, 0.6f);
         _headerStyle.BorderColor = palette.Ink.Lerp(palette.Surface, 0.68f);
-        _tabFrame.SetShaderParameter("fill_color", palette.Category.Lerp(Colors.White, 0.25f));
-        _tabFrame.SetShaderParameter("border_color", palette.Ink.Lerp(palette.Category, 0.7f));
-        _tabFrame.SetShaderParameter("ledge_color", palette.Ink.Lerp(palette.Category, 0.7f));
-        _tabLabel.AddThemeColorOverride("font_color", palette.Ink);
+        var tabFill = palette.Accent.Lerp(palette.Ink, 0.45f);
+        _tabFrame.SetShaderParameter("fill_color", tabFill);
+        _tabFrame.SetShaderParameter("highlight_color", tabFill.Lightened(0.18f));
+        _tabFrame.SetShaderParameter("border_color", tabFill.Darkened(0.2f));
+        _tabFrame.SetShaderParameter("ledge_color", tabFill.Darkened(0.2f));
+        _tabLabel.AddThemeColorOverride("font_color", palette.Surface.Lerp(Colors.White, 0.75f));
         _kind.AddThemeColorOverride("font_color", new Color(palette.Ink, 0.62f));
         if (_crownArt.Material is ShaderMaterial crownTint)
             crownTint.SetShaderParameter("tint", new Color(0.99f, 0.76f, 0.22f));
@@ -255,6 +277,7 @@ public partial class CardController : Node2D
         _pictureStyle.BgColor = new Color(palette.Card, 0f);
         ApplyFrame();
         _word.AddThemeColorOverride("font_color", palette.Ink);
+        _sideWord.AddThemeColorOverride("font_color", palette.Ink);
         _progress.AddThemeColorOverride("font_color", new Color("#4d375c"));
         _divider.Color = new Color(palette.Ink, _divider.Color.A);
         _shadow.Color = new Color(palette.Ink, _shadow.Color.A);
@@ -499,7 +522,7 @@ public partial class CardController : Node2D
     {
         _face.Visible = FaceUp;
         _back.Visible = !FaceUp;
-        _tab.Visible = _hasTab && FaceUp;
+        _tab.Visible = Data != null && Data.IsWord && _badgeShown && FaceUp;
     }
 
     private static StyleBoxFlat OwnStyle(Panel panel)
@@ -554,6 +577,81 @@ public partial class CardController : Node2D
         var material = (ShaderMaterial)rect.Material.Duplicate();
         rect.Material = material;
         return material;
+    }
+
+    private void ApplyCardLayout()
+    {
+        if (Data == null)
+            return;
+        if (Data.IsWord && _badgeShown)
+            FitTab();
+        if (_wasteBack)
+        {
+            _word.Visible = false;
+            _picture.Visible = false;
+            _sideWord.Visible = true;
+            FitSideWord();
+            return;
+        }
+        _sideWord.Visible = false;
+        _word.Visible = Data.IsCategory || Data.ShowsWord || Data.ShowsImage;
+        _picture.Visible = _showPicture;
+        if (Data.IsCategory)
+        {
+            _word.OffsetLeft = 8f;
+            _word.OffsetRight = 182f;
+            _word.OffsetTop = _badgeShown ? 76f : 78f;
+            _word.OffsetBottom = _badgeShown ? 186f : 166f;
+            _word.HorizontalAlignment = HorizontalAlignment.Center;
+            _word.VerticalAlignment = VerticalAlignment.Center;
+            FitWord(38);
+            return;
+        }
+        if (_badgeShown)
+        {
+            _word.OffsetTop = _showPicture ? 64f : 72f;
+            _word.OffsetBottom = _showPicture ? 112f : 212f;
+            if (_showPicture)
+            {
+                _picture.OffsetTop = 116f;
+                _picture.OffsetBottom = 228f;
+                _art.OffsetBottom = 112f;
+            }
+        }
+        else
+        {
+            _word.OffsetTop = _showPicture ? 16f : 12f;
+            _word.OffsetBottom = _showPicture ? 72f : 232f;
+            if (_showPicture)
+            {
+                _picture.OffsetTop = 78f;
+                _picture.OffsetBottom = 228f;
+                _art.OffsetBottom = 148f;
+            }
+        }
+        FitWord(WordFontSize);
+    }
+
+    private void FitSideWord()
+    {
+        var font = _sideWord.GetThemeFont("font");
+        var fontSize = 26;
+        const int minSize = 14;
+        const float maxWidth = 200f;
+        while (fontSize > minSize && TextWidth(font, _sideWord.Text, fontSize) > maxWidth)
+            fontSize -= 1;
+        _sideWord.AddThemeFontSizeOverride("font_size", fontSize);
+    }
+
+    private void FitTab()
+    {
+        var font = _tabLabel.GetThemeFont("font");
+        var fontSize = 16;
+        const int minSize = 10;
+        const float maxWidth = 132f;
+        while (fontSize > minSize && TextWidth(font, _tabLabel.Text, fontSize) > maxWidth)
+            fontSize -= 1;
+        _tabLabel.AddThemeFontSizeOverride("font_size", fontSize);
     }
 
     private void FitWord(int startSize)
